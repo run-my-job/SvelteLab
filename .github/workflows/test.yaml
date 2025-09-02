@@ -1,13 +1,9 @@
 name: Playwright Tests
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+on: push
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +39,9 @@ jobs:
         run: pnpm install
 
       - name: Download Pocketbase
-        run: curl -L https://github.com/pocketbase/pocketbase/releases/download/v0.16.8/pocketbase_0.16.8_linux_amd64.zip -o pocketbase.zip
+        run: curl -L 
+          https://github.com/pocketbase/pocketbase/releases/download/v0.16.8/pocketbase_0.16.8_linux_amd64.zip
+          -o pocketbase.zip
 
       - name: Unzip Pocketbase
         run: unzip pocketbase.zip
